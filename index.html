@@ -19,7 +19,7 @@
     <h2>桌面闹钟</h2>
     <div class="tabs">
       <button class="tab-button active" onclick="switchTab('timeline')">时间轴</button>
-      <button class="tab-button" onclick="switchTab('input')">创建时间块</button>
+      <button class="tab-button" onclick="switchTab('input')">闹钟管理</button>
       <button class="tab-button" onclick="switchTab('settings')">参数设置</button>
       <button class="tab-button" onclick="showQuickAlarmModal()" style="background: #52c41a; color: white; border-color: #52c41a;">⚡ 快速闹钟</button>
     </div>
@@ -47,93 +47,9 @@
 
     <div id="input-tab" class="tab-content">
       <div class="input-container">
-        <div class="time-form-full-grid">
-          <div class="form-input" style="grid-column: span 2;">
-            <label>任务名称</label>
-            <input type="text" id="task-name" placeholder="输入任务名称">
-            <div id="error-task-name" class="error-message"></div>
-          </div>
-          <div class="form-input">
-            <label>时间点</label>
-            <input type="time" id="task-time" value="09:00">
-            <div id="error-task-time" class="error-message"></div>
-          </div>
-          
-          <div class="form-input">
-            <label>启用状态</label>
-            <input type="hidden" id="task-enabled" value="true">
-            <div class="button-group">
-              <button class="method-button active" data-value="true" onclick="setButtonGroupValue('task-enabled', 'true', this)">启用</button>
-              <button class="method-button" data-value="false" onclick="setButtonGroupValue('task-enabled', 'false', this)">禁用</button>
-            </div>
-          </div>
-          <div class="form-input">
-            <label>预提醒</label>
-            <input type="hidden" id="task-pre-alert" value="true">
-            <div class="button-group">
-              <button class="method-button active" data-value="true" onclick="setButtonGroupValue('task-pre-alert', 'true', this)">启用</button>
-              <button class="method-button" data-value="false" onclick="setButtonGroupValue('task-pre-alert', 'false', this)">禁用</button>
-            </div>
-          </div>
-          <div class="form-input">
-             <label>提醒次数</label>
-             <div style="display: flex; align-items: center; gap: 10px;">
-               <input type="number" id="task-reminder-count" min="1" max="999" placeholder="输入次数" style="width: 120px; min-width: 60px;">
-               <label style="margin: 0; white-space: nowrap;">
-                 <input type="checkbox" id="task-reminder-permanent"> 永久提醒
-               </label>
-             </div>
-             <small style="color: #666; font-size: 12px; display: block; margin-top: 4px;">永久:每天提醒; 次数:提醒完自动禁用</small>
-             <div id="error-reminder-count" class="error-message"></div>
-          </div>
-
-          <div class="form-input" style="grid-column: 1 / -1;">
-            <label>提醒模式</label>
-            <input type="hidden" id="task-reminder-mode" value="daily">
-            <div class="button-group">
-              <button class="method-button active" data-value="daily" onclick="setButtonGroupValue('task-reminder-mode', 'daily', this)">每天</button>
-              <button class="method-button" data-value="weekly" onclick="setButtonGroupValue('task-reminder-mode', 'weekly', this)">按星期</button>
-            </div>
-            
-            <div id="weekday-selector" style="display: none; margin-top: 10px; padding: 10px; background: #f8f9fa; border-radius: 8px; border: 1px solid #eee;">
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                <label style="margin: 0; font-size: 13px;">选择星期</label>
-                <div style="display: flex; gap: 8px;">
-                  <button type="button" class="tag-button" onclick="selectWeekdays('workday')">工作日</button>
-                  <button type="button" class="tag-button" onclick="selectWeekdays('weekend')">周末</button>
-                </div>
-              </div>
-              <div style="display: flex; flex-wrap: wrap; gap: 12px;">
-                <label style="margin: 0; display: flex; align-items: center; gap: 4px; font-size: 13px; cursor: pointer;">
-                  <input type="checkbox" id="weekday-1" value="1"> 周一
-                </label>
-                <label style="margin: 0; display: flex; align-items: center; gap: 4px; font-size: 13px; cursor: pointer;">
-                  <input type="checkbox" id="weekday-2" value="2"> 周二
-                </label>
-                <label style="margin: 0; display: flex; align-items: center; gap: 4px; font-size: 13px; cursor: pointer;">
-                  <input type="checkbox" id="weekday-3" value="3"> 周三
-                </label>
-                <label style="margin: 0; display: flex; align-items: center; gap: 4px; font-size: 13px; cursor: pointer;">
-                  <input type="checkbox" id="weekday-4" value="4"> 周四
-                </label>
-                <label style="margin: 0; display: flex; align-items: center; gap: 4px; font-size: 13px; cursor: pointer;">
-                  <input type="checkbox" id="weekday-5" value="5"> 周五
-                </label>
-                <label style="margin: 0; display: flex; align-items: center; gap: 4px; font-size: 13px; cursor: pointer;">
-                  <input type="checkbox" id="weekday-6" value="6"> 周六
-                </label>
-                <label style="margin: 0; display: flex; align-items: center; gap: 4px; font-size: 13px; cursor: pointer;">
-                  <input type="checkbox" id="weekday-0" value="0"> 周日
-                </label>
-              </div>
-              <small style="color: #666; font-size: 12px; display: block; margin-top: 8px;">请至少选择一天</small>
-              <div id="error-weekdays" class="error-message"></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="form-actions time-form-actions" style="margin-top: 15px;">
-          <button class="alert-button primary" onclick="handleFormSubmit()">保存</button>
+        <div class="alarm-list-header">
+          <div class="alarm-list-title">闹钟列表</div>
+          <button class="alert-button primary alarm-add-button" onclick="showAlarmEditModal()">+ 新增闹钟</button>
         </div>
         <div class="time-block-list" id="time-block-list"></div>
       </div>
@@ -248,6 +164,109 @@
     </div>
   </div>
 
+  <div class="alert-overlay" id="delete-confirm-modal" role="dialog" aria-modal="true" aria-labelledby="delete-confirm-title">
+    <div class="alert-content">
+      <h3 id="delete-confirm-title">删除闹钟</h3>
+      <p id="delete-confirm-message"></p>
+      <div class="alert-actions">
+        <button class="alert-button secondary" onclick="closeDeleteConfirmModal()">取消</button>
+        <button class="alert-button primary" onclick="confirmDeleteTimeBlock()">删除</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 新增/编辑闹钟模态框 -->
+  <div class="alert-overlay" id="alarm-edit-modal">
+    <div class="alert-content alarm-modal-content">
+      <h3 id="alarm-modal-title">新增闹钟</h3>
+      <div class="alarm-form-grid">
+        <div class="form-input span-2">
+          <label>任务名称</label>
+          <input type="text" id="task-name" placeholder="输入任务名称">
+          <div id="error-task-name" class="error-message"></div>
+        </div>
+        <div class="form-input">
+          <label>时间点</label>
+          <input type="time" id="task-time" value="09:00">
+          <div id="error-task-time" class="error-message"></div>
+        </div>
+        <div class="form-input">
+          <label>启用状态</label>
+          <input type="hidden" id="task-enabled" value="true">
+          <div class="button-group">
+            <button class="method-button active" data-value="true" onclick="setButtonGroupValue('task-enabled', 'true', this)">启用</button>
+            <button class="method-button" data-value="false" onclick="setButtonGroupValue('task-enabled', 'false', this)">禁用</button>
+          </div>
+        </div>
+        <div class="form-input">
+          <label>预提醒</label>
+          <input type="hidden" id="task-pre-alert" value="true">
+          <div class="button-group">
+            <button class="method-button active" data-value="true" onclick="setButtonGroupValue('task-pre-alert', 'true', this)">启用</button>
+            <button class="method-button" data-value="false" onclick="setButtonGroupValue('task-pre-alert', 'false', this)">禁用</button>
+          </div>
+        </div>
+        <div class="form-input">
+          <label>提醒次数</label>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <input type="number" id="task-reminder-count" min="1" max="999" placeholder="次数" style="flex: 1;">
+            <label style="margin: 0; white-space: nowrap; font-size: 13px; display: flex; align-items: center; gap: 4px;">
+              <input type="checkbox" id="task-reminder-permanent"> 永久
+            </label>
+          </div>
+          <small style="color: #999; font-size: 12px; display: block; margin-top: 4px;">永久：每天提醒；次数：提醒完自动禁用</small>
+          <div id="error-reminder-count" class="error-message"></div>
+        </div>
+        <div class="form-input span-2">
+          <label>提醒模式</label>
+          <input type="hidden" id="task-reminder-mode" value="daily">
+          <div class="button-group">
+            <button class="method-button active" data-value="daily" onclick="setButtonGroupValue('task-reminder-mode', 'daily', this)">每天</button>
+            <button class="method-button" data-value="weekly" onclick="setButtonGroupValue('task-reminder-mode', 'weekly', this)">按星期</button>
+          </div>
+          <div id="weekday-selector" style="display: none; margin-top: 10px; padding: 10px; background: #f8f9fa; border-radius: 8px; border: 1px solid #eee;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+              <label style="margin: 0; font-size: 13px;">选择星期</label>
+              <div style="display: flex; gap: 8px;">
+                <button type="button" class="tag-button" onclick="selectWeekdays('workday')">工作日</button>
+                <button type="button" class="tag-button" onclick="selectWeekdays('weekend')">周末</button>
+              </div>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+              <label style="margin: 0; display: flex; align-items: center; gap: 4px; font-size: 13px; cursor: pointer;">
+                <input type="checkbox" id="weekday-1" value="1"> 周一
+              </label>
+              <label style="margin: 0; display: flex; align-items: center; gap: 4px; font-size: 13px; cursor: pointer;">
+                <input type="checkbox" id="weekday-2" value="2"> 周二
+              </label>
+              <label style="margin: 0; display: flex; align-items: center; gap: 4px; font-size: 13px; cursor: pointer;">
+                <input type="checkbox" id="weekday-3" value="3"> 周三
+              </label>
+              <label style="margin: 0; display: flex; align-items: center; gap: 4px; font-size: 13px; cursor: pointer;">
+                <input type="checkbox" id="weekday-4" value="4"> 周四
+              </label>
+              <label style="margin: 0; display: flex; align-items: center; gap: 4px; font-size: 13px; cursor: pointer;">
+                <input type="checkbox" id="weekday-5" value="5"> 周五
+              </label>
+              <label style="margin: 0; display: flex; align-items: center; gap: 4px; font-size: 13px; cursor: pointer;">
+                <input type="checkbox" id="weekday-6" value="6"> 周六
+              </label>
+              <label style="margin: 0; display: flex; align-items: center; gap: 4px; font-size: 13px; cursor: pointer;">
+                <input type="checkbox" id="weekday-0" value="0"> 周日
+              </label>
+            </div>
+            <small style="color: #999; font-size: 12px; display: block; margin-top: 8px;">请至少选择一天</small>
+            <div id="error-weekdays" class="error-message"></div>
+          </div>
+        </div>
+      </div>
+      <div class="alert-actions">
+        <button class="alert-button secondary" onclick="closeAlarmEditModal()">取消</button>
+        <button class="alert-button primary" onclick="handleFormSubmit()">保存</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     // 按钮组值设置辅助函数
     function setButtonGroupValue(inputId, value, btnElement) {
@@ -343,6 +362,21 @@
           if (checkbox) checkbox.checked = true;
         });
       }
+    }
+
+    // 闹钟编辑模态框（新增/编辑共用）
+    function showAlarmEditModal() {
+      clearForm();
+      window.currentEditingBlockId = null;
+      document.getElementById('alarm-modal-title').textContent = '新增闹钟';
+      document.getElementById('alarm-edit-modal').style.display = 'flex';
+      setTimeout(() => document.getElementById('task-name').focus(), 0);
+    }
+
+    function closeAlarmEditModal() {
+      document.getElementById('alarm-edit-modal').style.display = 'none';
+      window.currentEditingBlockId = null;
+      clearErrors();
     }
 
     // 快速闹钟相关功能
@@ -656,6 +690,11 @@
       const container = document.getElementById('time-block-list');
       const timeBlocks = window.getTimeSettings();
       
+      if (timeBlocks.length === 0) {
+        container.innerHTML = '<div class="alarm-empty">暂无闹钟，点击右上角「+ 新增闹钟」创建</div>';
+        return;
+      }
+
       container.innerHTML = timeBlocks.map(block => {
         const date = new Date(block.startTime);
         const timeStr = `${date.getHours().toString().padStart(2, '0')}:${date.getMinutes().toString().padStart(2, '0')}`;
@@ -786,18 +825,34 @@
       toggleWeekdaySelector();
       window.currentEditingBlockId = id;
       
-      // 切换到表单输入模式
-      switchTab('input');
+      // 打开编辑模态框
+      document.getElementById('alarm-modal-title').textContent = '编辑闹钟';
+      document.getElementById('alarm-edit-modal').style.display = 'flex';
     }
+
+    let pendingDeleteTimeBlockId = null;
 
     // 删除时间块
     function removeTimeBlock(id) {
       const timeBlocks = window.getTimeSettings();
       const block = timeBlocks.find(b => b.id === id);
+      if (!block) return;
+
       const blockName = block && block.task ? `"${block.task}"` : '该时间块';
-      if (!window.confirm(`确认删除 ${blockName} 吗？`)) {
-        return;
-      }
+      pendingDeleteTimeBlockId = id;
+      document.getElementById('delete-confirm-message').textContent = `确认删除 ${blockName} 吗？`;
+      document.getElementById('delete-confirm-modal').style.display = 'flex';
+    }
+
+    function closeDeleteConfirmModal() {
+      pendingDeleteTimeBlockId = null;
+      document.getElementById('delete-confirm-modal').style.display = 'none';
+    }
+
+    function confirmDeleteTimeBlock() {
+      const id = pendingDeleteTimeBlockId;
+      closeDeleteConfirmModal();
+      if (!id) return;
 
       // 删除数据并更新界面
       window.deleteTimeBlock(id);
@@ -937,6 +992,10 @@
       renderTimeline();
       renderTimeBlockList();
       clearForm();
+      closeAlarmEditModal();
+      if (window.showToast) {
+        window.showToast('闹钟已保存');
+      }
     }
 
     // 清空表单

@@ -843,3 +843,109 @@ body {
   border-color: #ff4d4f;
   box-shadow: 0 0 0 2px rgba(255, 77, 79, 0.2);
 }
+
+/* ===== 闹钟管理页优化 ===== */
+
+/* 列表头部 */
+.alarm-list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.alarm-list-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-color, #333);
+}
+
+.alarm-add-button {
+  border-radius: 6px;
+  font-weight: 500;
+  padding: 8px 16px;
+  box-shadow: 0 2px 6px rgba(24, 144, 255, 0.25);
+}
+
+.alarm-add-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(24, 144, 255, 0.35);
+}
+
+/* 闹钟列表项（覆盖旧样式） */
+.time-block-list {
+  margin-top: 0;
+}
+
+.time-block-item {
+  padding: 12px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.time-block-item:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transform: translateY(-1px);
+}
+
+.time-block-actions button {
+  padding: 6px 14px;
+  border-radius: 6px;
+}
+
+/* 空列表提示 */
+.alarm-empty {
+  padding: 48px 0;
+  text-align: center;
+  color: var(--text-secondary, #999);
+  font-size: 14px;
+  border: 1px dashed var(--border-color, #ddd);
+  border-radius: 8px;
+}
+
+/* 新增/编辑闹钟模态框 */
+.alarm-modal-content {
+  max-width: 520px;
+  text-align: left;
+  padding: 24px 28px;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+.alarm-modal-content h3 {
+  margin: 0 0 18px;
+  font-size: 18px;
+  font-weight: 600;
+  text-align: left;
+  color: var(--text-color, #333);
+}
+
+.alarm-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 14px;
+}
+
+.alarm-form-grid .span-2 {
+  grid-column: span 2;
+}
+
+.alarm-modal-content .alert-actions {
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+.alarm-modal-content .alert-button {
+  border-radius: 6px;
+  padding: 8px 24px;
+}
+
+@media (max-width: 560px) {
+  .alarm-form-grid {
+    grid-template-columns: 1fr;
+  }
+  .alarm-form-grid .span-2 {
+    grid-column: span 1;
+  }
+}
